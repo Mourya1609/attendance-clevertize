@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Requests - Leave & Attendance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">Leave & Attendance</div>
+            <div class="navbar-menu" id="navbar-menu"></div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1 data-testid="leave-requests-title">Leave Requests</h1>
+            <p class="welcome-text">Pending leave requests requiring approval</p>
+        </div>
+
+        <div class="card" data-testid="pending-requests-card">
+            <h2>Pending Requests</h2>
+            
+            <div id="leave-message" style="display: none;"></div>
+            
+            <div class="table-container">
+                <table class="data-table" data-testid="pending-requests-table">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Role</th>
+                            <th>Dept</th>
+                            <th>Dates</th>
+                            <th>Days</th>
+                            <th>Reason</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pending-requests-body">
+                        <tr>
+                            <td colspan="7" class="text-center" data-testid="no-pending-requests">No pending requests</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal for approval/rejection -->
+    <div id="action-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3 id="modal-title">Process Leave Request</h3>
+            <form id="action-form">
+                <input type="hidden" id="request-id">
+                <input type="hidden" id="action-type">
+                
+                <div class="form-group">
+                    <label for="action-comment">Comment (optional)</label>
+                    <textarea id="action-comment" rows="3" data-testid="action-comment" placeholder="Add a note or reason..."></textarea>
+                </div>
+                
+                <div class="action-buttons">
+                    <button type="submit" class="btn btn-primary" data-testid="modal-submit-btn">Submit</button>
+                    <button type="button" class="btn btn-secondary" data-testid="modal-cancel-btn" onclick="closeModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/leave.js"></script>
+</body>
+</html>

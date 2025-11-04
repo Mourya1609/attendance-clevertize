@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Leave & Attendance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">Leave & Attendance</div>
+            <div class="navbar-menu" id="navbar-menu"></div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="page-header">
+            <h1 data-testid="admin-title">Admin Panel</h1>
+            <p class="welcome-text">Manage users and system settings</p>
+        </div>
+
+        <!-- Add User Card -->
+        <div class="card" data-testid="add-user-card">
+            <h2>Add New User</h2>
+            
+            <form id="add-user-form" data-testid="add-user-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" data-testid="user-name-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" data-testid="user-email-input" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" data-testid="user-password-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Role</label>
+                        <select id="role" name="role" data-testid="user-role-select" required>
+                            <option value="TEAM_MEMBER">Team Member</option>
+                            <option value="MANAGER">Manager</option>
+                            <option value="CEO">CEO</option>
+                            <option value="ADMIN">Admin</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" name="department" data-testid="user-department-select">
+                            <option value="">None</option>
+                            <option value="ART">ART</option>
+                            <option value="COPY">COPY</option>
+                            <option value="VIDEO">VIDEO</option>
+                            <option value="STUDIO">STUDIO</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="employment_type">Employment Type</label>
+                        <select id="employment_type" name="employment_type" data-testid="user-employment-select">
+                            <option value="">None</option>
+                            <option value="FULL_TIME">Full-time</option>
+                            <option value="PART_TIME">Part-time</option>
+                            <option value="PROBATION">Probation</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="leave_balance">Leave Balance</label>
+                    <input type="number" id="leave_balance" name="leave_balance" data-testid="user-leave-balance-input" step="0.5" min="0" value="20">
+                </div>
+                
+                <div id="add-user-error" class="error-message" data-testid="add-user-error" style="display: none;"></div>
+                <div id="add-user-success" class="success-message" data-testid="add-user-success" style="display: none;"></div>
+                
+                <button type="submit" class="btn btn-primary" data-testid="add-user-btn">Add User</button>
+            </form>
+        </div>
+
+        <!-- Users List Card -->
+        <div class="card" data-testid="users-list-card">
+            <h2>All Users</h2>
+            
+            <div class="table-container">
+                <table class="data-table" data-testid="users-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Department</th>
+                            <th>Employment Type</th>
+                            <th>Leave Balance</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-body">
+                        <tr>
+                            <td colspan="7" class="text-center" data-testid="no-users">Loading users...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>
