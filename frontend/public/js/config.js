@@ -1,5 +1,6 @@
 // API Configuration
-const API_BASE_URL = `${process.env.REACT_APP_BACKEND_URL || window.location.origin}/api`;
+// Use the current origin (works for both dev and production)
+const API_BASE_URL = `${window.location.origin}/api`;
 
 // Helper function to get auth headers
 function getAuthHeaders() {
